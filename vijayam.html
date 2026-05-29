@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vijayam Business School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0; padding: 0;
+    background: #0f0f12; color: white;
+    font-family: "Poppins", sans-serif;
+  }
+
+  nav {
+    display: flex; justify-content: space-between;
+    padding: 20px 40px; background: #15151a;
+    position: sticky; top: 0; z-index: 10;
+  }
+
+  nav a {
+    color: white; margin-left: 25px;
+    text-decoration: none; font-size: 1.15rem;
+    cursor: pointer;
+  }
+  nav a:hover { color: #00aaff; }
+
+  section {
+    padding: 100px 40px; text-align: center;
+    display: none;
+  }
+
+  h1 { font-size: 3.4rem; }
+  p  { font-size: 1.2rem; width: 70%; margin: auto; opacity: 0.85; }
+
+  .card-container {
+    margin-top: 50px;
+    display: flex; justify-content: center;
+    gap: 40px;
+  }
+
+  .card {
+    width: 260px; height: 180px;
+    background: #1c1c22;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0, 150, 255, 0.3);
+  }
+
+  .login-box {
+    width: 350px; margin: auto;
+    padding: 30px; border-radius: 20px;
+    background: #1a1a21;
+    box-shadow: 0 0 30px rgba(0,120,255,0.3);
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 12px; margin: 10px 0;
+    border-radius: 10px; background: #111;
+    border: 1px solid #555; color: white;
+  }
+
+  .login-box button {
+    width: 100%; padding: 12px;
+    background: #007bff; border: none;
+    border-radius: 10px; color: white;
+    font-size: 1.2rem; cursor: pointer;
+  }
+  .login-box button:hover { background: #0090ff; }
+
+  .show { display: block !important; }
+</style>
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div><h2>Vijayam Business School</h2></div>
+  <div>
+    <a onclick="navigate('home')">Home</a>
+    <a onclick="navigate('about')">About</a>
+    <a onclick="navigate('courses')">Courses</a>
+    <a onclick="navigate('login')">Login</a>
+    <a onclick="navigate('dashboard')" id="dashBtn" style="display:none;">Dashboard</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home" class="show">
+  <h1>Welcome to Vijayam Business School</h1>
+  <p>Empowering students in MBA & MCA with innovative academic excellence.</p>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about">
+  <h1>About Us</h1>
+  <p>
+    Vijayam Business School is committed to shaping future business leaders  
+    and computer professionals with world-class education.
+  </p>
+</section>
+
+<!-- COURSES PAGE -->
+<section id="courses">
+  <h1>Our Courses</h1>
+  <div class="card-container">
+    <div class="card">MBA</div>
+    <div class="card">MCA</div>
+  </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login">
+  <h1>Student Login</h1>
+  <div class="login-box">
+    <input id="reg" type="text" placeholder="Register Number">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</section>
+
+<!-- DASHBOARD PAGE -->
+<section id="dashboard">
+  <h1>Welcome Student!</h1>
+  <p>You have successfully logged into Vijayam Business School.</p>
+  <button onclick="logout()" style="
+    background:#ff0044;margin-top:20px;
+    padding:12px 25px;border:none;border-radius:10px;
+    color:white;font-size:1.1rem;cursor:pointer;">
+    Logout
+  </button>
+</section>
+
+
+<script>
+/* PAGE NAVIGATION */
+function navigate(page) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("show"));
+  document.getElementById(page).classList.add("show");
+}
+
+/* WORKING LOGIN */
+function login() {
+  let reg = document.getElementById("reg").value;
+  let pass = document.getElementById("pass").value;
+
+  if (reg === "12345" && pass === "vbs123") {
+    localStorage.setItem("loggedin", "true");
+    document.getElementById("dashBtn").style.display = "inline";
+    navigate('dashboard');
+    alert("Login Successful! Welcome to Vijayam Business School");
+  } else {
+    alert("Invalid Credentials");
+  }
+}
+
+/* AUTO DASHBOARD PROTECTION */
+function checkLogin() {
+  if (localStorage.getItem("loggedin") === "true") {
+    document.getElementById("dashBtn").style.display = "inline";
+  }
+}
+checkLogin();
+
+/* LOGOUT */
+function logout() {
+  localStorage.removeItem("loggedin");
+  alert("Logged out successfully!");
+  document.getElementById("dashBtn").style.display = "none";
+  navigate('login');
+}
+</script>
+
+</body>
+</html>

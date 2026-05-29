@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijayam Business School</title>
+<style>
+  body, html { margin:0; padding:0; overflow:hidden; font-family:"Poppins", sans-serif; color:white; height:100%; }
+  canvas { position:fixed; top:0; left:0; z-index:-1; }
+  nav {
+    position:fixed; top:0; width:100%; z-index:10; display:flex; justify-content:space-between; padding:20px 40px; background:rgba(0,0,30,0.7);
+  }
+  nav a { color:white; margin-left:25px; text-decoration:none; cursor:pointer; position:relative; transition:0.3s; }
+  nav a::after { content:""; position:absolute; width:0%; height:2px; background:#00aaff; left:0; bottom:-4px; transition:0.3s; }
+  nav a:hover::after { width:100%; }
+  section {
+    display:none; padding:120px 40px 100px; text-align:center; transition:all 0.8s ease;
+  }
+  section.show { display:block; opacity:1; transform:translateY(0); }
+  h1 { font-size:3rem; margin-bottom:15px; }
+  p { font-size:1.2rem; width:70%; margin:auto; opacity:0.85; }
+  .card-container { display:flex; justify-content:center; gap:40px; margin-top:50px; }
+  .card { width:260px; height:180px; background:#1c1c22; border-radius:20px; display:flex; justify-content:center; align-items:center; font-size:1.7rem; box-shadow:0 0 25px rgba(0,150,255,0.3); transition:0.3s; cursor:pointer; }
+  .card:hover { transform:scale(1.1); box-shadow:0 0 40px rgba(0,200,255,0.7); }
+  .login-box { width:350px; margin:auto; padding:30px; border-radius:20px; background:#1a1a21; box-shadow:0 0 30px rgba(0,120,255,0.3); transition:0.3s; }
+  .login-box input { width:100%; padding:12px; margin:10px 0; border-radius:10px; background:#111; border:1px solid #555; color:white; }
+  .login-box button { width:100%; padding:12px; margin-top:15px; border:none; border-radius:10px; font-size:1.2rem; cursor:pointer; background:#007bff; color:white; transition:0.3s; }
+  .login-box button:hover { background:#0090ff; box-shadow:0 0 15px #00cfff; }
+  #dashboard h1 { animation:fadeInText 1s ease forwards; }
+  @keyframes fadeInText {0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>
+  <div><h2>Vijayam Business School</h2></div>
+  <div>
+    <a onclick="navigate('home')">Home</a>
+    <a onclick="navigate('about')">About</a>
+    <a onclick="navigate('courses')">Courses</a>
+    <a onclick="navigate('login')">Login</a>
+    <a onclick="navigate('dashboard')" id="dashBtn" style="display:none;">Dashboard</a>
+  </div>
+</nav>
+
+<section id="home" class="show">
+  <h1>Welcome to Vijayam Business School</h1>
+  <p>Empowering students in MBA & MCA with innovation and excellence.</p>
+</section>
+
+<section id="about">
+  <h1>About Us</h1>
+  <p>Vijayam Business School shapes future business leaders and computer professionals with world-class education.</p>
+</section>
+
+<section id="courses">
+  <h1>Our Courses</h1>
+  <div class="card-container">
+    <div class="card">MBA</div>
+    <div class="card">MCA</div>
+  </div>
+</section>
+
+<section id="login">
+  <h1>Student Login</h1>
+  <div class="login-box">
+    <input id="reg" type="text" placeholder="Register Number">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</section>
+
+<section id="dashboard">
+  <h1>Welcome Student!</h1>
+  <p>You have successfully logged into Vijayam Business School.</p>
+  <button onclick="logout()" style="background:#ff0044;margin-top:20px;padding:12px 25px;border:none;border-radius:10px;color:white;font-size:1.1rem;cursor:pointer;">Logout</button>
+</section>
+
+<script>
+/* PAGE NAVIGATION */
+function navigate(page){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("show"));
+  document.getElementById(page).classList.add("show");
+}
+
+/* LOGIN SYSTEM */
+function login(){
+  let reg=document.getElementById("reg").value;
+  let pass=document.getElementById("pass").value;
+  if(reg==="12345" && pass==="vbs123"){
+    localStorage.setItem("loggedin","true");
+    document.getElementById("dashBtn").style.display="inline";
+    navigate('dashboard');
+    alert("✅ Login Successful!");
+  }else{ alert("❌ Invalid Credentials"); }
+}
+function checkLogin(){
+  if(localStorage.getItem("loggedin")==="true"){
+    document.getElementById("dashBtn").style.display="inline";
+  }
+}
+checkLogin();
+function logout(){
+  localStorage.removeItem("loggedin");
+  alert("Logged out successfully!");
+  document.getElementById("dashBtn").style.display="none";
+  navigate('login');
+}
+
+/* CANVAS BACKGROUND ANIMATION */
+const canvas=document.getElementById("bgCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+/* Particles for bubbles and rain */
+let bubbles=[], rain=[], sharks=[];
+for(let i=0;i<60;i++){bubbles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height, r:Math.random()*3+1, speed:0.3+Math.random()*0.7});}
+for(let i=0;i<80;i++){rain.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,length:10+Math.random()*20,speed:2+Math.random()*2});}
+/* Sharks */
+for(let i=0;i<5;i++){sharks.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height, size:50+Math.random()*30, speed:1+Math.random(), dx:Math.random()>0.5?1:-1, dy:Math.random()>0.5?0.3:-0.3});}
+
+let mouse={x:canvas.width/2,y:canvas.height/2};
+window.addEventListener('mousemove',(e)=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // Ocean gradient background
+  let gradient=ctx.createLinearGradient(0,0,0,canvas.height);
+  gradient.addColorStop(0,'#001028');
+  gradient.addColorStop(0.5,'#003060');
+  gradient.addColorStop(1,'#001020');
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // Draw bubbles
+  ctx.fillStyle='rgba(173,216,230,0.5)';
+  bubbles.forEach(b=>{
+    ctx.beginPath();
+    ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.fill();
+    b.y-=b.speed;
+    if(b.y<-5){b.y=canvas.height+5;b.x=Math.random()*canvas.width;}
+  });
+
+  // Draw rain
+  ctx.strokeStyle='rgba(173,216,230,0.3)';
+  ctx.lineWidth=1;
+  rain.forEach(r=>{
+    ctx.beginPath();
+    ctx.moveTo(r.x,r.y);
+    ctx.lineTo(r.x,r.y+r.length);
+    ctx.stroke();
+    r.y+=r.speed;
+    if(r.y>canvas.height){r.y=-r.length;r.x=Math.random()*canvas.width;}
+  });
+
+  // Draw sharks
+  sharks.forEach(s=>{
+    ctx.fillStyle='rgba(255,255,255,0.7)';
+    ctx.beginPath();
+    ctx.moveTo(s.x,s.y);
+    ctx.lineTo(s.x-s.size/2,s.y+s.size/3);
+    ctx.lineTo(s.x-s.size/2,s.y-s.size/3);
+    ctx.closePath();
+    ctx.fill();
+
+    s.x+=s.speed*s.dx + (mouse.x - s.x)*0.001;
+    s.y+=s.speed*s.dy + (mouse.y - s.y)*0.001;
+    if(s.x>canvas.width+50){s.x=-50;}
+    if(s.x<-50){s.x=canvas.width+50;}
+    if(s.y>canvas.height){s.y=0;}
+    if(s.y<0){s.y=canvas.height;}
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+html lo remember cheskovalsinavi:
+---------------------------------
+
+*w3c validator: webpage lo erros and warnings emanna unte chepthadhi
+
+*<link rel="icon" href="path">
+*<meta name="author" content="sample content">
+*<meta charset="UTF-8">
+*<html lang="en">
+*<!DOCTYPE html>
+
+*white spaces kosam : "&nbsp;" ee code single white space isthadhi
+
+*(in-line elements):
+	<strong>something<\strong>
+	<em>something<\em>
+        ila chala untai just refer the google or chatgpt
+
+*<abbr title="ikkada em pedthe adhi mouse over chesinappudu osthadhi"> ikkada mouse over chesthe title full form osthadhi <\abbr> (abbreviation)
+
+*comments: -- or <!-- comment here -->
+
+*control + u : to see the source code of a webpage it works like right click and inspect
+*shift+alt+downarrow : copy same to next line
+
+*multiple selection : like same words multiple lines lo unte okesari modify cheyadam. select the line and "control + d" to select and edit multiple lines at a time
+
+ 
+

@@ -1,0 +1,97 @@
+Super mawa 😎🔥 — nuvvu simple chatbot create chesthunnaav ante bagundi!
+Basic chatbot ni test cheyyadaniki, manam few common user inputs prepare chesukovali — idi chatbot ni train cheyyadaniki or test cheyyadaniki useful untundi.
+
+🧠 1️⃣ Basic User Inputs (General Greetings)
+hi
+hello
+hey
+good morning
+good evening
+how are you
+what's up
+how's it going
+
+👉 Chatbot replies could be:
+Hello! 😊
+Hi there!
+I'm good, how are you?
+Hey! Nice to see you.
+
+
+💬 2️⃣ Personal Info / Identity Type Inputs
+what is your name
+who are you
+who created you
+how old are you
+where are you from
+
+👉 Example replies:
+I'm a simple chatbot created in Python!
+My name is PyBot.
+I was created by you 😁
+I'm as old as this code!
+I'm from your computer.
+
+
+🎓 3️⃣ College / Study-Related Inputs (useful if your bot is college-type)
+what courses are available
+tell me about btech
+how to apply for admission
+what is the fee structure
+where is the campus located
+thank you
+
+👉 Replies:
+We offer B.Tech, MBA, and MCA programs.
+You can apply through our online admission portal.
+Our campus is located in Hyderabad.
+You're welcome!
+
+
+😂 4️⃣ Fun / Small Talk Inputs
+tell me a joke
+who is your favorite actor
+what is your hobby
+do you like humans
+bye
+goodbye
+see you
+
+👉 Replies:
+Why did the computer go to the doctor? It had a virus! 🤣
+I like chatting with you!
+Bye! Have a great day!
+
+
+🧩 5️⃣ System Control Inputs (for code handling)
+These are not for talking — they help your code stop or manage flow:
+exit
+quit
+bye
+stop
+
+👉 You handle these in Python like:
+if user_input.lower() in ['exit', 'quit', 'bye']:
+    print("Bot: Bye! Have a great day! 👋")
+    break
+
+
+🧠 Example Full Conversation
+You: hi
+Bot: Hello there! How are you?
+
+You: what is your name
+Bot: I’m CollegeBot, your assistant.
+
+You: what courses are available
+Bot: We offer B.Tech, MBA, and MCA programs.
+
+You: tell me a joke
+Bot: I tried to catch some fog yesterday... I mist! 😆
+
+You: bye
+Bot: Bye! Have a great day 👋
+
+
+Do you want me to make a ready-to-run chatbot code using these sample inputs and answers (no chatterbot library, just pure Python if-else logic)?
+It’ll be perfect for a beginner project.

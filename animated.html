@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Organimo - Ocean Hero Demo</title>
+<style>
+  :root{
+    --bg:#f7fff7;
+    --accent:#2ecc71;
+    --dark:#0b3b2e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, Arial;
+    background:var(--bg);
+    color:#123;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    height:70vh;
+    min-height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:#fff;
+  }
+  /* background image (faint) */
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=60');
+    background-size:cover;
+    background-position:center;
+    transform:scale(1.08);
+    filter:brightness(0.6) saturate(1.05);
+    z-index:0;
+  }
+
+  /* headline box */
+  .hero-content{
+    position:relative;
+    z-index:6;
+    text-align:center;
+    padding:28px;
+    backdrop-filter: blur(0px);
+  }
+  .hero h1{
+    font-size: clamp(28px, 4.2vw, 52px);
+    margin:0 0 12px 0;
+    letter-spacing: -0.02em;
+    transform: translateY(-10px);
+    opacity:0;
+    animation: slideIn 1s forwards 0.3s;
+  }
+  .hero p{
+    margin:0;
+    font-size: clamp(14px, 1.6vw, 20px);
+    opacity:0;
+    transform: translateY(8px);
+    animation: slideIn 0.9s forwards 0.6s;
+  }
+  @keyframes slideIn{
+    to{ transform:none; opacity:1; }
+  }
+
+  /* WAVES (SVG positioned) */
+  .waves{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:46%;
+    z-index:4;
+    pointer-events:none;
+  }
+
+  /* multiple layered wave animation */
+  .wave{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    width:200%;
+    height:100%;
+    transform:translate3d(0,0,0);
+    opacity:0.9;
+  }
+  .wave.wave1{ animation: moveWave 12s linear infinite; opacity:0.95; bottom:-6%; }
+  .wave.wave2{ animation: moveWave 18s linear infinite reverse; opacity:0.85; bottom:-4%; transform: translateY(6px); }
+  .wave.wave3{ animation: moveWave 9s linear infinite; opacity:0.75; bottom:-2%; transform: translateY(12px); filter: blur(0.6px); }
+
+  @keyframes moveWave{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-25%); }
+  }
+
+  /* Bubbles (floating circles) */
+  .bubble{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    box-shadow: inset -6px -6px 18px rgba(0,0,0,0.06);
+    z-index:3;
+    pointer-events:none;
+    animation: floatUp linear infinite;
+  }
+  .b1{ width:34px; height:34px; left:10%; bottom:18%; animation-duration:8s; animation-delay:0.2s; }
+  .b2{ width:22px; height:22px; left:28%; bottom:12%; animation-duration:10s; animation-delay:1.2s; }
+  .b3{ width:44px; height:44px; left:72%; bottom:22%; animation-duration:11s; animation-delay:0.5s; }
+  .b4{ width:16px; height:16px; left:84%; bottom:10%; animation-duration:7.5s; animation-delay:2s; }
+
+  @keyframes floatUp{
+    from{ transform: translateY(0) scale(0.95); opacity:0.9; }
+    50%{ transform: translateY(-18px) scale(1.05); opacity:1; }
+    to{ transform: translateY(-36px) scale(0.98); opacity:0.7; }
+  }
+
+  /* product strip */
+  .products{
+    max-width:1100px;
+    margin:-40px auto 60px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    z-index:2;
+    position:relative;
+  }
+  .card{
+    background:#fff;
+    border-radius:12px;
+    padding:14px;
+    box-shadow:0 8px 22px rgba(12,28,18,0.06);
+    transition:transform .28s ease, box-shadow .28s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 18px 38px rgba(12,28,18,0.09); }
+  .card img{ width:100%; height:140px; object-fit:cover; border-radius:8px; display:block; }
+  .card h3{ margin:10px 0 6px; font-size:16px; color:#0b3b2e; }
+  .card .price{ font-weight:700; color:#222; }
+  .card .btn{ display:inline-block; margin-top:10px; padding:8px 12px; background:var(--accent); color:#fff; border-radius:8px; text-decoration:none; }
+
+  /* responsive spacing */
+  @media (max-width:720px){
+    .hero{ height:56vh; min-height:340px; }
+    .products{ margin-top:6px; padding:12px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" aria-label="hero">
+  <div class="hero-content">
+    <h1>Pure Organic Supplements</h1>
+    <p>Natural sea moss, bladderwrack & detox blends — sustainably sourced.</p>
+  </div>
+
+  <!-- floating bubbles -->
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+
+  <!-- Waves (SVG used as repeated waves) -->
+  <div class="waves" aria-hidden="true">
+    <!-- wave layer 1 -->
+    <svg class="wave wave1" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <path d="M0,80 C150,140 350,10 600,60 C850,110 1050,20 1200,60 L1200,200 L0,200 Z" fill="#0b6b4f"></path>
+    </svg>
+    <!-- layer 2 -->
+    <svg class="wave wave2" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <path d="M0,90 C160,40 360,140 600,90 C840,40 1040,140 1200,90 L1200,200 L0,200 Z" fill="#118a5f"></path>
+    </svg>
+    <!-- layer 3 -->
+    <svg class="wave wave3" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <path d="M0,100 C200,150 400,50 600,100 C800,150 1000,60 1200,100 L1200,200 L0,200 Z" fill="#19b974"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- product cards under hero -->
+<section class="products" aria-label="products">
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1576186726114-9ff47b1f37b1?auto=format&fit=crop&w=800&q=60" alt="Sea Moss Gel" />
+    <h3>Sea Moss Gel</h3>
+    <div class="price">₹499</div>
+    <a class="btn" href="#">Buy Now</a>
+  </article>
+
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1536599018102-9f803c1a3a3d?auto=format&fit=crop&w=800&q=60" alt="Bladderwrack" />
+    <h3>Bladderwrack Powder</h3>
+    <div class="price">₹599</div>
+    <a class="btn" href="#">Buy Now</a>
+  </article>
+
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1524594154908-edd325f0d1af?auto=format&fit=crop&w=800&q=60" alt="Detox Mix" />
+    <h3>Organic Detox Mix</h3>
+    <div class="price">₹449</div>
+    <a class="btn" href="#">Buy Now</a>
+  </article>
+</section>
+
+<!-- small script to vary wave speeds slightly for parallax effect -->
+<script>
+  // subtle randomization for natural feel
+  const waves = document.querySelectorAll('.wave');
+  waves.forEach((w,i)=>{
+    const duration = [12,18,9][i] * (0.9 + Math.random()*0.2);
+    w.style.animationDuration = duration + 's';
+  });
+
+  // optional: reduce animations on low-power devices
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    waves.forEach(w=> w.style.animation = 'none');
+    document.querySelectorAll('.bubble').forEach(b=> b.style.animation = 'none');
+  }
+</script>
+
+</body>
+</html> 

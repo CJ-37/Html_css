@@ -1,0 +1,4 @@
+*cyberchef -> to generate hashes
+*examples of hashes 
+
+*command --> hashcat --help | grep SHA3-224 | RAW Hash

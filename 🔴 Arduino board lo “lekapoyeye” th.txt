@@ -1,0 +1,14 @@
+🔴 Arduino board lo “lekapoyeye” things: (meeru separate ga konali)
+
+Arduino board lo ivvi kooda untavu:
+
+❌ LEDs (external)
+❌ Resistors
+❌ Jumper wires
+❌ Breadboard
+❌ Sensors (ultrasonic, temperature, IR, etc.)
+❌ Motors / servos
+❌ Display
+❌ Power battery
+
+Ivi anni meeru thaniga purchase cheyyali.

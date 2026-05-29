@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Basic_login_page
+        </title>
+
+        <style>
+            .div{
+
+                display:inline-block;
+                  padding-top:25px;
+                  padding-bottom:50px;
+                  padding-left:50px;
+                  padding-right:50px;
+
+                 border-style:solid;
+                  margin-left:250px;
+                  margin-right:250px;
+                  margin-top:50px;
+                  margin-bottom:250px;
+                  border-radius:10px;
+
+                  background-color:aqua;
+               
+        
+            }
+            .login-page{
+               
+               margin-left:50px;
+               margin-bottom:30px;
+               font-weight:lighter;
+               font-size:20px;
+               cursor:grab;
+            }
+            .submit_button{
+                padding-top:5px;
+                padding-bottom:5px;
+                padding-left:15px;
+                padding-right:15px;
+                border-radius:15px;
+                background-color:rgb(152, 248, 152);
+                font-weight:bold;
+                margin-top:20px;
+                margin-left:10px;
+                border-style:dashed;
+                transition: all background-color 0.5s ,color 0.1s; 
+            }
+            .submit_button:hover{
+                box-shadow:8px 8px 15px black;
+                cursor:pointer;
+                
+            }
+            .submit_button:active{
+                background-color:red;
+                color:white;
+                border-color:antiquewhite;
+              
+               
+            }
+
+            .usr_name{
+                padding-top:5px;
+                padding-bottom:5px;
+                padding-left:10px;
+                padding-right:10px;
+                font-weight:bold;
+                border-radius:10px;
+                display:block;
+                margin-bottom:10px;
+                color:black;
+                border-color:black;
+                border-style:dashed;
+                background-color:black;    
+                transition:background-color 0.8s;      
+            }
+            .usr_name:hover{
+                background-color:rgb(85, 249, 249);
+                cursor:pointer;
+            }
+
+            .pswd{
+            
+                padding-top:5px;
+                padding-bottom:5px;
+                padding-left:10px;
+                padding-right:10px;
+                border-radius:10px;
+                font-weight:bold;
+                margin-bottom :15px;
+                border-color:black;
+                border-style:dashed;
+                color:black;
+                background-color:black;
+                transition: background-color 0.7s;
+                
+                display:block;
+                
+
+            }
+            .pswd:hover{
+                box-shadow:10px 7px 15px black;
+                background-color:aqua;
+                cursor:pointer;  
+            }
+
+         
+        </style>
+
+    </head>
+
+    <body>
+      <div class="div">
+
+        <p class="login-page">Log-in page</p>
+
+        <input class="usr_name" type="search" placeholder="username">
+        <input class="pswd" type="password" placeholder="password">
+
+        <button class="submit_button">Sign in</button>
+
+        <button class="submit_button">Sign Up</button>
+
+
+      </div>
+       
+    </body>
+</html>
+

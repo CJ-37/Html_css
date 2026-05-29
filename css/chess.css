@@ -1,0 +1,121 @@
+.div:hover{
+    box-shadow:10px 10px 15px black;
+   
+}
+
+.button-black , 
+.button-white, 
+.button-white-top, 
+.button-black-top, 
+.button-white-down, 
+.button-black-down{
+    transition: 0.2s; 
+}
+
+.button-black:hover,
+.button-white:hover,
+.button-black-top:hover,
+.button-white-top:hover,
+.button-black-down:hover,
+.button-white-down:hover{
+    box-shadow:10px 10px 15px black;
+    transform:scale(1.2);
+    border-radius:15px;
+    cursor:pointer;
+    opacity: 0.9;
+}
+
+.button-black-top{
+
+    background-color:black;
+    margin-left:3px; 
+    margin-right:3px; 
+    margin-top:5px; 
+    margin-bottom:5px; 
+    text-align:center; 
+    border-style:none; 
+    font-size:30px;
+     color:white;
+
+}
+
+.button-white-top{
+
+    background-color:white;
+    margin-left:3px; 
+    margin-right:3px;
+    margin-top:5px; 
+    margin-bottom:5px; 
+    border-style:none; 
+    font-size:30px;
+    
+
+}
+
+
+.button-black{
+
+    background-color:black;
+    margin-left:3px; 
+    margin-right:3px;
+    margin-top:5px; 
+    margin-bottom:5px;
+}
+
+.button-white{
+
+    background-color:white;
+    margin-left:3px; 
+    margin-right:3px;
+    margin-top:5px;
+    margin-bottom:5px;
+}
+
+
+
+.button-black-down{
+
+    background-color:black;
+    margin-left:3px; 
+    margin-right:3px;
+    margin-top:5px; 
+    margin-bottom:5px;
+    border-style:none;
+    font-size:30px; 
+    color:white;
+
+}
+
+.button-white-down{
+
+    background-color:white;
+    margin-left:3px;
+     margin-right:3px;
+     margin-top:5px; 
+     margin-bottom:5px; 
+     border-style:none; 
+     font-size:30px;
+
+}
+
+
+.div{
+
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr ;
+    margin-left:3px; margin-right:3px;
+    height:90px; 
+
+}
+
+.main-div:hover{
+  cursor:pointer;
+ 
+}
+
+.main-div{
+  background-color:beige; 
+  border-style:solid; 
+  border-width:2px;
+  
+}

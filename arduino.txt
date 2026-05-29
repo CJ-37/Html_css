@@ -1,0 +1,28 @@
+nak koncham clarity kavali about aurdino coding 
+You said:
+rey simple telugu english lo reply ee ra
+You said:
+ha arthamaindhi now ee code ni ekkada run cheyali like 
+You said:
+ha inko simple doubt paina code ichav ga void setup() , void loop() idhi chudadaniki c or java code laga undhi same idhe code ni python lo rayocha like arduino ide lo python code work aithadha 
+You said:
+ok aithe nen python code ni avoid chestha so now nen c lo ne code chestha ani fix ain now nak kavalsina requirements evvi
+You said:
+ardunio board lo ne anni untaya? manam aeduino board ni purchase default manaki kavalsinavannni andulone untaya ?? or manam thaniga purchase cheyala??
+
+You said:
+now aa comb kit / starter kit purchase cheyadaniki entha aithadhi
+You said:
+so now aa led blink ki  em em requirements undali 
+You said:
+ha nen insta lo mr_circuit something channel lo chusa thanu ila arduino code tho projects chesthadu and ikkada naku instresting anipichindhi thanu camera ki  access ichi like thana hand cameriki chupichi lights ni on/off lantivi chesthunnadu adhi possible aa?
+You said:
+ok now ala camera input sample code okati ivvu
+You said:
+ee python lo rasina code some modules nunchi import cheskunnattun unnaru right?
+You said:
+so opencv module and pyserial library lo perfect ga nerchukunte ee arduino coding ki chala use aithadhi right?
+You said:
+ante ee libraries dhentlo untai i meaning ivvi ML AI things aa ?
+You said:
+so AI /ML nerchukokapoina python nerchukunte ee opencv / pyserial libraries nercheskovacha ?

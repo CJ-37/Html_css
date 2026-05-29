@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organimo Style Animated Webpage</title>
+
+  <!-- Locomotive Scroll CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0e0e0f;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .smooth-scroll {
+      overflow: hidden;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin: 0;
+    }
+
+    p {
+      font-size: 1.3rem;
+      width: 60%;
+      opacity: 0.8;
+    }
+
+    .box {
+      width: 230px;
+      height: 230px;
+      background: linear-gradient(135deg, #00d2ff, #3a47d5);
+      border-radius: 40px;
+      margin-top: 40px;
+      box-shadow: 0 0 60px rgba(0, 150, 255, 0.3);
+    }
+
+    /* Animated blob background */
+    .blob {
+      position: absolute;
+      top: -100px;
+      right: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #00eaff55, #0055ff22);
+      filter: blur(120px);
+      animation: blobMove 7s infinite alternate ease-in-out;
+      z-index: -1;
+    }
+
+    @keyframes blobMove {
+      from { transform: translate(-50px, -30px) scale(1); }
+      to   { transform: translate(30px, 60px) scale(1.2); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="blob"></div>
+
+<div data-scroll-container class="smooth-scroll">
+
+  <!-- HERO SECTION -->
+  <section data-scroll-section>
+    <h1 class="reveal-text">Welcome to the Animated Web</h1>
+    <p class="reveal-para">
+      Smooth scroll, GSAP animations & modern design — all in a single HTML file.
+    </p>
+  </section>
+
+  <!-- ANIMATED BOX SECTION -->
+  <section data-scroll-section>
+    <h1>Scroll to see the magic</h1>
+    <div class="box" data-scroll data-scroll-speed="2"></div>
+  </section>
+
+  <!-- LAST SECTION -->
+  <section data-scroll-section>
+    <h1 class="reveal-text">Built with GSAP & Locomotive Scroll</h1>
+    <p class="reveal-para">
+      You can customize colors, shapes, speed & animations easily.
+    </p>
+  </section>
+
+</div>
+
+<!-- JS Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+<script>
+// Initialize Locomotive Scroll
+const locoScroll = new LocomotiveScroll({
+  el: document.querySelector(".smooth-scroll"),
+  smooth: true
+});
+
+// GSAP + Locomotive Scroll Sync
+gsap.registerPlugin(ScrollTrigger);
+
+ScrollTrigger.scrollerProxy(".smooth-scroll", {
+  scrollTop(value) {
+    return arguments.length ? 
+           locoScroll.scrollTo(value, 0, 0) : 
+           locoScroll.scroll.instance.scroll.y;
+  },
+  getBoundingClientRect() {
+    return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+  }
+});
+
+ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
+ScrollTrigger.refresh();
+
+// Text Reveal Animation
+gsap.from(".reveal-text", {
+  opacity: 0,
+  y: 60,
+  duration: 1.5,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".reveal-text",
+    scroller: ".smooth-scroll",
+    start: "top 80%"
+  }
+});
+
+// Paragraph Reveal
+gsap.from(".reveal-para", {
+  opacity: 0,
+  y: 40,
+  duration: 1.2,
+  delay: 0.2,
+  scrollTrigger: {
+    trigger: ".reveal-para",
+    scroller: ".smooth-scroll",
+    start: "top 85%"
+  }
+});
+
+// Box Animation
+gsap.from(".box", {
+  x: -300,
+  rotation: 360,
+  opacity: 0,
+  duration: 1.8,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".box",
+    scroller: ".smooth-scroll",
+    start: "top 75%"
+  }
+});
+</script>
+
+</body>
+</html>

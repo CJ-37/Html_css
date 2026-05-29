@@ -1,0 +1,4 @@
+Metasploit things:-
+
+1.background --> to create a sessions in the background.
+2.pushm --> I don't know what is this  but need to know.

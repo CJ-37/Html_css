@@ -1,0 +1,9 @@
+1.hunter.io  --> for email recon (not working)
+
+2.phonebook.cz --> (not working)
+
+3.emailhippo --> email valid or not check chesthadhi (working)
+
+4.crt.sh(certicate search)--> sub-domains unnaya ledha ani serach chesi chepthadhi (working)
+
+5.owasp Amass tool --> *need to know*

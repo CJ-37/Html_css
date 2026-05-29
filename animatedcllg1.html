@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vijayam Business School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin:0; padding:0;
+    font-family:"Poppins", sans-serif;
+    background: linear-gradient(135deg, #0f0f12, #1a1a21);
+    color:white; overflow-x:hidden;
+  }
+
+  nav {
+    display:flex; justify-content:space-between;
+    padding:20px 40px; background:#15151a;
+    position:sticky; top:0; z-index:10;
+    transition:0.3s;
+  }
+
+  nav a {
+    color:white; margin-left:25px;
+    text-decoration:none; font-size:1.15rem;
+    cursor:pointer; position:relative;
+  }
+  nav a::after {
+    content:""; position:absolute; width:0%; height:2px;
+    background:#00aaff; left:0; bottom:-4px; transition:0.3s;
+  }
+  nav a:hover::after { width:100%; }
+
+  section {
+    padding:100px 40px; text-align:center;
+    display:none; opacity:0; transform:translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+  section.show { display:block; opacity:1; transform:translateY(0); }
+
+  h1 { font-size:3.4rem; margin-bottom:20px; }
+  p  { font-size:1.2rem; width:70%; margin:auto; opacity:0.85; }
+
+  .card-container {
+    margin-top:50px; display:flex; justify-content:center; gap:40px;
+  }
+
+  .card {
+    width:260px; height:180px; background:#1c1c22;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.7rem; border-radius:20px;
+    box-shadow:0 0 25px rgba(0,150,255,0.3);
+    transition:0.3s all;
+    cursor:pointer;
+  }
+  .card:hover {
+    transform:scale(1.1);
+    box-shadow:0 0 40px rgba(0,200,255,0.7);
+  }
+
+  .login-box {
+    width:350px; margin:auto; padding:30px; border-radius:20px;
+    background:#1a1a21; box-shadow:0 0 30px rgba(0,120,255,0.3);
+    transition:0.3s all;
+  }
+
+  .login-box input {
+    width:100%; padding:12px; margin:10px 0; border-radius:10px;
+    background:#111; border:1px solid #555; color:white;
+  }
+
+  .login-box button {
+    width:100%; padding:12px; margin-top:15px;
+    background:#007bff; border:none; border-radius:10px;
+    color:white; font-size:1.2rem; cursor:pointer;
+    transition:0.3s all;
+  }
+  .login-box button:hover {
+    background:#0090ff; box-shadow:0 0 15px #00cfff;
+  }
+
+  /* Dashboard */
+  #dashboard h1 {
+    animation: fadeInText 1s ease forwards;
+  }
+
+  /* Animated blob background */
+  .blob {
+    position:absolute; top:-100px; left:-150px; width:500px; height:500px;
+    background: radial-gradient(circle,#0066ff55,#004df222);
+    filter:blur(120px);
+    animation: blobAnim 10s infinite alternate ease-in-out;
+    z-index:-1;
+  }
+
+  @keyframes blobAnim {
+    from{ transform:scale(1) translate(40px,-20px);}
+    to{ transform:scale(1.2) translate(-30px,60px);}
+  }
+
+  @keyframes fadeInText {
+    0% {opacity:0; transform:translateY(20px);}
+    100% {opacity:1; transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div><h2>Vijayam Business School</h2></div>
+  <div>
+    <a onclick="navigate('home')">Home</a>
+    <a onclick="navigate('about')">About</a>
+    <a onclick="navigate('courses')">Courses</a>
+    <a onclick="navigate('login')">Login</a>
+    <a onclick="navigate('dashboard')" id="dashBtn" style="display:none;">Dashboard</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="show">
+  <h1>Welcome to Vijayam Business School</h1>
+  <p>Empowering students in MBA & MCA with innovation and excellence.</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h1>About Us</h1>
+  <p>Vijayam Business School shapes future business leaders and computer professionals with world-class education.</p>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <h1>Our Courses</h1>
+  <div class="card-container">
+    <div class="card">MBA</div>
+    <div class="card">MCA</div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+  <h1>Student Login</h1>
+  <div class="login-box">
+    <input id="reg" type="text" placeholder="Register Number">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h1>Welcome Student!</h1>
+  <p>You have successfully logged into Vijayam Business School.</p>
+  <button onclick="logout()" style="
+    background:#ff0044;margin-top:20px;
+    padding:12px 25px;border:none;border-radius:10px;
+    color:white;font-size:1.1rem;cursor:pointer;">
+    Logout
+  </button>
+</section>
+
+<script>
+/* PAGE NAVIGATION */
+function navigate(page){
+  document.querySelectorAll("section").forEach(s=>{
+    s.classList.remove("show");
+  });
+  document.getElementById(page).classList.add("show");
+}
+
+/* LOGIN */
+function login(){
+  let reg=document.getElementById("reg").value;
+  let pass=document.getElementById("pass").value;
+
+  if(reg==="12345" && pass==="vbs123"){
+    localStorage.setItem("loggedin","true");
+    document.getElementById("dashBtn").style.display="inline";
+    navigate('dashboard');
+    alert("✅ Login Successful! Welcome to Vijayam Business School");
+  } else {
+    alert("❌ Invalid Credentials");
+  }
+}
+
+/* DASHBOARD PROTECTION */
+function checkLogin(){
+  if(localStorage.getItem("loggedin")==="true"){
+    document.getElementById("dashBtn").style.display="inline";
+  }
+}
+checkLogin();
+
+/* LOGOUT */
+function logout(){
+  localStorage.removeItem("loggedin");
+  alert("Logged out successfully!");
+  document.getElementById("dashBtn").style.display="none";
+  navigate('login');
+}
+</script>
+
+</body>
+</html>

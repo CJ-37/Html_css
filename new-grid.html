@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>grid page</title>
+
+        <style>
+            .img{
+                width:300px;
+                height:300px;
+                margin-bottom:5px;
+                display:inline-block;
+            }
+
+            .img-div:hover{  
+                cursor:pointer;
+                border-radius:20px;
+                display:inline-block;
+            }
+
+            .img:hover{
+                opacity: 0.8;
+                box-shadow:20px 20px 15px black;
+                cursor:grab;
+                border-radius:20px;
+            }
+
+            .img-div{
+                width:300px;
+                height:300px;
+                border-style:solid;
+                display:inline-block;  
+            }
+
+            .img2{
+                width:30px;
+                height:30px;
+                border-radius:30px;
+                margin-left:10px;
+                margin-right:10px;
+                margin-top:10px;
+                margin-bottom:10px;   
+            }
+
+             
+            .img2-div{
+                height:50px;
+                width:50px;
+                margin-bottom:1px;
+                border-style:solid;
+                display:inline-block;
+                transition: background-color 0.5s;  
+            }
+
+            .img2-div:hover{
+                border-radius:10px;
+                cursor:grab;
+                background-color: aqua;
+            }
+
+            .img3-div{
+                width:50px;
+                height:50px;
+                border-style:solid;
+                display:inline-block;
+                transition: background-color 0.5s;   
+            }
+
+            .img3{
+                width:30px;
+                height:30px;
+                margin-left:10px;
+                margin-right:20px;
+                margin-top:10px;
+                margin-bottom:20px;
+                border-radius:20px;    
+            }
+
+            .img3-div:hover{
+                cursor:grab;
+                border-radius:10px;
+                background-color:chocolate;  
+            }
+
+            .img4-div{
+                width:50px;
+                height:50px;
+                border-style:solid;
+                display:inline-block;
+                transition: background-color 0.5s;
+            }
+            .img4{
+                width:30px;
+                height:30px;
+                margin-left:10px;
+                margin-right:20px;
+                margin-top:10px;
+                margin-bottom:20px;
+                border-radius:20px;
+            }
+
+            .img4-div:hover{
+                cursor:grab;
+                border-radius:10px;
+                background-color:hotpink;
+            }
+
+            .down-div{
+                width:300px;
+                 display:grid;
+                padding-left:8px;
+                padding-top:10px;
+                padding-bottom:10px;
+                grid-template-columns: 56px 56px 56px 56px 56px;
+                border-style:solid;
+                transition:background-color 0.5s;
+                }
+
+            .down-div:hover{
+                border-radius:20px;
+                cursor:pointer;
+                background-color:antiquewhite;
+            }
+
+
+            .right-pic{
+                width:300px;
+                height:300px;
+                display:inline-block;
+                vertical-align:top;
+            }
+
+            .right-div{
+                display:inline-block;
+                vertical-align:top;
+            }
+
+        </style>
+    </head>
+    <body style="
+    background-color: cyan;
+    ">
+
+        <div class="img-div">
+            <img class="img" src="css/pexels-pixabay-50594.jpg">
+
+        
+
+            <div class="down-div">
+
+                <div class="img2-div">
+                    <img class ="img2" src="css/pexels-pixabay-50594.jpg">
+                </div>
+
+                <div class="img2-div">
+                    <img class ="img2" src="css/pexels-pixabay-50594.jpg">
+                </div>
+
+                <div class="img2-div">
+                    <img class ="img2" src="css/pexels-pixabay-50594.jpg">
+                </div>
+
+                <div class="img3-div">
+                    <img class="img3" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+                <div class="img4-div">
+                    <img class="img4" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+                <div class="img4-div">
+                    <img class="img4" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+                <div class="img4-div">
+                    <img class="img4" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+    
+                <div class="img4-div">
+                    <img class="img4" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+                <div class="img4-div">
+                    <img class="img4" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+                <div class="img4-div">
+                    <img class="img4" src="css/pexels-pixabay-50594.jpg">
+                </div>
+    
+            </div>
+            <h1 style="display:inline-block">hell</h1>
+
+        </div>
+
+
+        <div class="right-div">
+            <img  class="right-pic" src="css/pexels-pixabay-50594.jpg">
+
+        </div>
+
+        
+
+       
+    
+    </body>
+</html>

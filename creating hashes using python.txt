@@ -1,0 +1,20 @@
+from crypto.hash import MD5
+msg="chiru"
+h=MD5.new()
+h.update(msg.encode())
+print(h.hexdigest())
+
+
+from crypto.hash import SHA
+
+msg="chiru"
+h=SHA.new()
+h.update(msg.encode())
+print(h.hexdigest())
+
+
+from crypto.hash import HMAC
+secret_key="password123"
+msg="chiru"
+h=HMAC.new(secret_key.encode(),msg.encode())
+print(h.hexdigest())
